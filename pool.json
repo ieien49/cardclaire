@@ -245,10 +245,10 @@
   "Album": "Italie",
   "Numero": 30,
   "Rarete": "commune",
-  "Titre": "Scala de Milan",
-  "Extrait": "Inauguré en 1778, ce théâtre milanais est l'un des opéras les plus prestigieux du monde. La saison d'opéra s'y ouvre chaque année le 7 décembre, jour de la Saint-Ambroise.",
+  "Titre": "Naples",
+  "Extrait": "Troisième ville d'Italie, au pied du Vésuve, Naples est le berceau de la pizza. Son centre historique est inscrit au patrimoine mondial de l'UNESCO depuis 1995.",
   "Image": "",
-  "Url": "https://fr.wikipedia.org/wiki/Scala_de_Milan",
+  "Url": "https://fr.wikipedia.org/wiki/Naples",
   "Debut": ""
  },
  {
@@ -1037,10 +1037,10 @@
   "Album": "Savoirs inutiles",
   "Numero": 31,
   "Rarete": "commune",
-  "Titre": "Flamant rose",
+  "Titre": "Girafe",
   "Extrait": "",
   "Image": "",
-  "Url": "https://fr.wikipedia.org/wiki/Flamant_rose",
+  "Url": "https://fr.wikipedia.org/wiki/Girafe",
   "Debut": ""
  },
  {
@@ -1301,10 +1301,10 @@
   "Album": "Capitales européennes",
   "Numero": 31,
   "Rarete": "commune",
-  "Titre": "Rome",
+  "Titre": "Union européenne",
   "Extrait": "",
   "Image": "",
-  "Url": "https://fr.wikipedia.org/wiki/Rome",
+  "Url": "https://fr.wikipedia.org/wiki/Union_europ%C3%A9enne",
   "Debut": ""
  },
  {
