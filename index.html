@@ -86,7 +86,7 @@
   @keyframes deal{from{opacity:0;transform:translateY(-140px) scale(.5) rotate(-8deg)}to{opacity:1;transform:none}}
 
   .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  #coll-grille{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #coll-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .carte{position:relative;aspect-ratio:3/5;perspective:800px;cursor:pointer}
   .in{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
   .carte.on .in{transform:rotateY(180deg)}
@@ -143,7 +143,7 @@
 
   /* albums */
   [hidden]{display:none!important}
-  #albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+  #albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:4px}
   .album{border:0;background:none;padding:0;font:inherit;color:#222;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
   .al-couv{position:relative;aspect-ratio:3/4;border-radius:6px 14px 14px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
     color:#fff;text-align:center;padding:10px;box-shadow:inset 8px 0 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.25)}
@@ -337,6 +337,34 @@
   .carte.on .dos, .carte:not(.on) .face{pointer-events:none}
   .face{transform:rotateY(180deg) translateZ(1px)}
   .txt a{display:inline-block;padding:6px 2px}
+
+  /* couvertures d'albums */
+  .album{-webkit-tap-highlight-color:transparent;transition:transform .15s}
+  .album:active{transform:scale(.96) rotate(-1deg)}
+  .album .al-couv{justify-content:flex-end;padding:0;overflow:hidden;border-radius:6px 16px 16px 6px;
+    box-shadow:inset 10px 0 0 rgba(0,0,0,.28),inset 12px 0 0 rgba(255,255,255,.22),3px 3px 0 #efe6cf,5px 5px 0 #cfc4a8,0 10px 18px rgba(0,0,0,.3)}
+  .al-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .al-voile{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.78))}
+  .al-filet{position:absolute;inset:7px 7px 7px 17px;border:2px solid rgba(253,230,138,.75);border-radius:4px 10px 10px 4px;pointer-events:none}
+  .album .al-ico{position:absolute;top:22%;left:10px;right:0;display:flex;justify-content:center;font-size:66px;opacity:.95;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+  .album .al-ico.mini{top:13px;left:auto;right:13px;width:34px;height:34px;align-items:center;border-radius:50%;background:rgba(0,0,0,.5);font-size:19px}
+  .al-titre{position:relative;width:100%;box-sizing:border-box;padding:0 14px 16px 22px;font-family:Georgia,"Times New Roman",serif}
+  .al-titre b{display:block;font-size:17px;line-height:1.15;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+  .al-titre small{display:block;margin-bottom:3px;color:#fde68a;opacity:1}
+  .al-ruban{position:absolute;top:14px;left:10px;z-index:2;background:#e11d48;color:#fff;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 9px 4px 12px;border-radius:0 4px 4px 0;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+  .al-ruban.or{background:#d97706}
+  .album.complet .al-filet{border:3px solid #fbbf24;box-shadow:0 0 12px #fbbf24,inset 0 0 12px rgba(251,191,36,.7)}
+  .album.complet .al-couv::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,180,.55) 50%,transparent 65%);
+    background-size:250% 100%;animation:holo 3.2s linear infinite;pointer-events:none}
+
+  /* objectif à l'accueil et cartes du jour */
+  #objectif{display:block;width:100%;margin-top:14px;border:0;border-radius:16px;padding:12px 14px;text-align:left;font:inherit;cursor:pointer;
+    color:#4a2c05;background:linear-gradient(135deg,#fde68a,#fbbf24);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+  #objectif[hidden]{display:none}
+  #objectif b{display:block;font-family:var(--rond);font-size:16px;margin-bottom:8px}
+  #objectif .barre{background:rgba(255,255,255,.65)}
+  #objectif .barre i{background:#b45309}
+  .carte.nouv::after{content:'NOUVEAU';position:absolute;top:-5px;left:-4px;z-index:3;background:#e11d48;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;transform:rotate(-8deg);box-shadow:0 2px 5px rgba(0,0,0,.3);pointer-events:none}
 </style>
 </head>
 <body>
@@ -349,6 +377,7 @@
 <div id="info"></div>
 
 <section id="dash" hidden></section>
+<button id="objectif" type="button" hidden></button>
 
 <div id="tuiles">
   <button class="tuile t-alb" data-tab="albums">
@@ -461,6 +490,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ---- icônes SVG (trait, couleur = currentColor) ----
 const IC = {
+  palette: '<path d="M12 2a10 10 0 1 0 0 20c1.4 0 2-.9 2-1.8 0-1.3-1-1.6-1-2.7 0-1 .8-1.5 1.8-1.5H18a4 4 0 0 0 4-4c0-5.5-4.5-10-10-10z"/><path d="M7 12h.01M9 7.5h.01M14 6.5h.01M17.5 10h.01"/>',
+  anchor: '<circle cx="12" cy="5" r="3"/><path d="M12 8v14M5 12H2a10 10 0 0 0 20 0h-3"/>',
+  coffee: '<path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM7 2v3M11 2v3"/>',
+  pillar: '<path d="M3 22h18M5 18h14M7 18V8M12 18V8M17 18V8M3 8l9-6 9 6z"/>',
+  church: '<path d="M12 2v6M9.5 4.5h5M12 8l-6 5v9h12v-9zM10 22v-4a2 2 0 0 1 4 0v4M6 15l-3 2v5h3M18 15l3 2v5h-3"/>',
+  key: '<circle cx="8" cy="15" r="5"/><path d="M11.5 11.5L21 2M16 7l3 3M19 4l2 2"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  gear: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 4 13C4 7 11 6 20 3c0 10-3 17-9 17zM4 21c2-6 6-9 11-11"/>',
   book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
   heart: '<path d="M12 20.8C5 16.4 2.6 12.7 2.6 9.2 2.6 6.3 4.8 4.2 7.4 4.2c1.8 0 3.4 1 4.6 2.8 1.2-1.8 2.8-2.8 4.6-2.8 2.6 0 4.8 2.1 4.8 5 0 3.5-2.4 7.2-9.4 11.6z"/>',
   award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 12.9L17 22l-5-3-5 3 1.5-9.1"/>',
@@ -1530,6 +1568,19 @@ function rendreStats(){
 }
 
 // ---- collection : étagère d'albums puis vignettes d'un album ----
+// thème de chaque couverture : [couleur haute, couleur basse, icône]
+const THEMES = {
+  'italie': ['#2e8b57','#b3261e','pillar'], 'anecdotes scientifiques': ['#1f9e89','#134e4a','flask'],
+  'milan': ['#c2185b','#4a1040','church'], 'one piece': ['#e23b2e','#173a7a','anchor'],
+  'capitales europeennes': ['#2563eb','#1e1b6b','globe'], 'savoirs inutiles': ['#f59e0b','#9a3412','bulb'],
+  'van gogh': ['#1d4ed8','#eab308','palette'], 'ile-du-prince-edouard': ['#ea580c','#7f1d1d','leaf'],
+  'codes secrets': ['#334155','#020617','key'], 'peintres italiens': ['#b45309','#5b1a0a','palette'],
+  'friends': ['#8b5cf6','#4c1d95','coffee'], 'arcs-en-ciel': ['#ec4899','#2563eb','rainbow'],
+  'leonard de vinci': ['#a16207','#3f2a08','pencil'], 'musique et mathematiques': ['#7c3aed','#0f766e','music'],
+  'peintres flamands': ['#7f1d1d','#1c1917','palette'], 'enigmes scientifiques': ['#0891b2','#312e81','puzzle'],
+  'les machines de leonard': ['#8a6d3b','#2b2117','gear'], "l'ecole des mines d'albi": ['#475569','#0f3d5c','gem'],
+  'rembrandt et vermeer': ['#1e40af','#2a1a05','palette']
+};
 function rendreEtagere(){
   const m = new Map();
   poolC.forEach(c => {
@@ -1538,14 +1589,61 @@ function rendreEtagere(){
     o.t++; o.cs.push(c); if (possC.has(c.id)) o.n++;
     m.set(k, o);
   });
+  const actifs = new Set(poolActif(poolC, possC).map(cleAlb));
   const nx = aVenir[0];                                  // prochain album : silhouette verrouillée, sans révéler son thème
-  $('albums').innerHTML = [...m.values()].map(o => {
+  const liste = [...m.values()];
+  $('albums').innerHTML = liste.map((o, i) => {
     const ok = o.t && o.n === o.t;
-    return `<button class="album s-${o.src}" data-alb="${esc(o.k)}">
-      <div class="al-couv"><span class="al-ico">${I(ICONE[o.src] || 'book')}</span><b>${esc(o.lab)}</b><small>Album</small>${ok ? '<i class="al-ok">COMPLET</i>' : ''}</div>
-      ${mosaique(o.cs)}<span class="al-n">${o.n} / ${o.t}</span></button>`;
-  }).join('') + (nx ? `<div class="album a-venir"><div class="al-couv"><span class="al-ico">${I('lock')}</span><b>Prochain album</b><small>${esc(fmtDate(nx.date))}</small></div>
+    const th = THEMES[o.k] || ['#3b5b92', '#6a3b92', ICONE[o.src] || 'book'];
+    const ruban = ok ? '<i class="al-ruban or">COMPLET</i>' : actifs.has(o.k) ? '<i class="al-ruban">EN COURS</i>' : '';
+    return `<button class="album s-${o.src}${ok ? ' complet' : ''}" data-alb="${esc(o.k)}">
+      <div class="al-couv" style="background:var(--p-graticule),linear-gradient(160deg,${th[0]},${th[1]})"><div class="al-voile"></div><div class="al-filet"></div>
+        <span class="al-ico">${I(th[2])}</span>${ruban}<div class="al-titre"><small>Tome ${i + 1}</small><b>${esc(o.lab)}</b></div></div>
+      ${mosaique(o.cs)}<span class="al-n">${o.n} / ${o.t}${!ok && o.n ? ' · encore ' + (o.t - o.n) : ''}</span></button>`;
+  }).join('') + (nx ? `<div class="album a-venir"><div class="al-couv"><span class="al-ico">${I('lock')}</span><div class="al-titre"><small>${esc(fmtDate(nx.date))}</small><b>Prochain album</b></div></div>
       <div class="barre"><i style="width:0"></i></div><span class="al-n">à découvrir</span></div>` : '');
+  liste.forEach(illustrer);
+}
+// l'illustration de la couverture apparaît quand on possède une carte imagée (la plus rare en priorité)
+function illustrer(o){
+  const rang = {legendaire: 2, rare: 1};
+  const c = o.cs.filter(x => possC.has(x.id) && (x.Image || x.Source === 'wikipedia'))
+    .sort((a, b) => (rang[b.Rarete] || 0) - (rang[a.Rarete] || 0))[0];
+  if (!c) return;
+  urlImage(c).then(u => {
+    if (!u) return;
+    const couv = [...document.querySelectorAll('#albums [data-alb]')].find(b => b.dataset.alb === o.k)?.querySelector('.al-couv');
+    if (!couv || couv.querySelector('.al-img')) return;
+    const img = new Image();
+    img.className = 'al-img'; img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onload = () => {
+      if (couv.querySelector('.al-img')) return;
+      couv.prepend(img);
+      couv.querySelector('.al-ico').classList.add('mini');
+    };
+    img.src = u;
+  });
+}
+
+// ---- accueil : l'album le plus proche d'être complété ----
+function majObjectif(){
+  const poss = new Set(collRows.map(r => r.CarteId)), m = new Map();
+  poolH.forEach(c => {
+    const k = cleAlb(c), o = m.get(k) || {k, lab: albumDe(c), n: 0, t: 0};
+    o.t++; if (poss.has(c.id)) o.n++;
+    m.set(k, o);
+  });
+  const o = [...m.values()].filter(x => x.n && x.n < x.t).sort((a, b) => (a.t - a.n) - (b.t - b.n))[0];
+  const el = $('objectif');
+  el.hidden = !o;
+  if (!o) return;
+  const r = o.t - o.n;
+  el.innerHTML = `<b>${I('target')} Plus que ${r} carte${r > 1 ? 's' : ''} pour compléter ${esc(o.lab)}</b><div class="barre"><i style="width:${Math.round(100 * o.n / o.t)}%"></i></div>`;
+  el.onclick = async () => {
+    majOnglet('albums');
+    await ouvrirCollection('albums');
+    albumC = o.k; rendreCollection(); $('coll').scrollTop = 0;
+  };
 }
 
 function rendreCollection(){
@@ -1576,6 +1674,7 @@ function rendreCollection(){
   const q = norm($('f-q').value.trim());
   const rar = $('f-rar').value, st = fav ? '' : $('f-st').value;
   const owned = [], html = [];
+  const neuves = new Set(tiragesC.filter(t => normJour(t.Jour).slice(0, 10) === cleC).flatMap(idsTirage));
   liste.forEach(c => {
     const n = String(numC.get(c.id)).padStart(2, '0');
     if (possC.has(c.id)){
@@ -1593,6 +1692,7 @@ function rendreCollection(){
   if (enig && !st && !rar && !q) html.push(tuileEnigme(enig, enigDeb));   // 31e vignette (masquée dès qu'un filtre est actif)
   const g = $('coll-grille');
   g.innerHTML = html.join('');
+  g.querySelectorAll('.carte[data-id]').forEach(el => { if (neuves.has(+el.dataset.id)) el.classList.add('nouv'); });
   g.querySelectorAll('[data-enigme]').forEach(el => { el.onclick = () => ouvrirEnigme(+el.dataset.enigme); });
   $('vide').textContent = fav
     ? (favOK ? 'Aucun favori pour l\'instant : touche le cœur d\'une carte.' : 'La colonne Favori (Bascule) est absente de la table Collection.')
@@ -1645,6 +1745,7 @@ function majAccueil(){
   const sj = statsJeu(poolH, tirH, new Set(collRows.map(r => r.CarteId)), cleH);
   const tous = BADGES.map(b => ({...b, on: b.ok(sj), val: b.val ? b.val(sj) : 0})).concat(badgesEnigmes());
   badgesCourants = tous;
+  majObjectif();
   $('badges-n').textContent = `${tous.filter(b => b.on).length} / ${tous.length}`;
   $('badges').innerHTML = tous.map(b => {
     const p = b.on ? 1 : (b.cible ? Math.min(1, b.val / b.cible) : 0);
