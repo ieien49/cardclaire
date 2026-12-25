@@ -1759,7 +1759,7 @@ function majAccueil(){
   $('badges').innerHTML = tous.map(b => {
     const p = b.on ? 1 : (b.cible ? Math.min(1, b.val / b.cible) : 0);
     const prog = !b.on && b.cible ? `<small>${Math.min(b.val, b.cible)} / ${b.cible}${b.u || ''}</small>` : '';
-    return `<button class="badge ${b.on ? 'ok' : 'lock'}" data-b="${esc(b.id)}"><span class="bg">${anneau(p, 8, b.on ? COUL.or : COUL.acc)}<i>${b.ico}</i></span>${esc(b.nom)}${b.pct != null ? `<b>${b.pct} %</b>` : ''}${prog}</button>`;
+    return `<button class="badge ${b.on ? 'ok' : 'lock'}" data-b="${esc(b.id)}"><span class="bg">${anneau(p, 8, b.on ? COUL.or : COUL.acc)}<i>${I(b.ico)}</i></span>${esc(b.nom)}${b.pct != null ? `<b>${b.pct} %</b>` : ''}${prog}</button>`;
   }).join('');
 }
 function majOnglet(t){
