@@ -365,6 +365,11 @@
   #objectif .barre{background:rgba(255,255,255,.65)}
   #objectif .barre i{background:#b45309}
   .carte.nouv::after{content:'NOUVEAU';position:absolute;top:-5px;left:-4px;z-index:3;background:#e11d48;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;transform:rotate(-8deg);box-shadow:0 2px 5px rgba(0,0,0,.3);pointer-events:none}
+
+  /* illustration de secours : visible tant qu'aucune image ne la recouvre */
+  .vis .emo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+  .vis img{position:relative;z-index:1}
+  .grande .vis .emo{font-size:110px}
 </style>
 </head>
 <body>
@@ -752,6 +757,10 @@ function tirer(pool, possedees, force = false){
   return out;
 }
 
+// colonne Emoji du Pool si elle est remplie, sinon un symbole selon la source
+const EMOJI_SRC = {mot: '💬', science: '🔬', wikipedia: '📖', gallica: '📜'};
+const emoHTML = c => `<span class="emo" aria-hidden="true">${esc(c.Emoji || EMOJI_SRC[cleSrc(c)] || '✨')}</span>`;
+
 function carteHTML(c){
   const src = cleSrc(c);
   const rar = RARETE[c.Rarete] || RARETE.commune;
@@ -759,7 +768,7 @@ function carteHTML(c){
   return `<div class="carte r-${esc(c.Rarete || 'commune')} s-${src}" data-id="${c.id}"><div class="in">
     <div class="dos">?<small>${esc(albumDe(c))}</small></div>
     <div class="face">
-      <div class="vis ph">${c.Image ? `<img src="${esc(c.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+      <div class="vis ph">${emoHTML(c)}${c.Image ? `<img src="${esc(c.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
       ${favOK ? `<button class="fav${f ? ' est' : ''}" data-fav="${c.id}" aria-label="Favori" aria-pressed="${f}">${I('heart', f ? 'f' : '')}</button>` : ''}
       <div class="txt">
         <small>${numC.has(c.id) ? `<span class="num">N° ${String(numC.get(c.id)).padStart(2,'0')}</span>` : ''}${esc(c.Source)} <span class="rar" title="${rar.nom}" aria-label="${rar.nom}">${rar.pic}</span></small>
