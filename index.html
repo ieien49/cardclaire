@@ -721,7 +721,7 @@ function carteHTML(c){
       <div class="txt">
         <small>${numC.has(c.id) ? `<span class="num">N° ${String(numC.get(c.id)).padStart(2,'0')}</span>` : ''}${esc(c.Source)} <span class="rar" title="${rar.nom}" aria-label="${rar.nom}">${rar.pic}</span></small>
         <h3>${esc(c.Titre)}</h3><p>${esc(c.Extrait)}</p>
-        ${c.Url ? `<a href="${esc(c.Url)}" target="_blank" rel="noopener">Source</a>` : ''}
+                ${c.Url ? `<a href="${esc(c.Url)}" target="_blank" rel="noopener">Source</a>` : ''}${c.LienGAC ? ` · <a href="${esc(c.LienGAC)}" target="_blank" rel="noopener">Google Arts &amp; Culture</a>` : ''}
       </div>
     </div></div></div>`;
 }
