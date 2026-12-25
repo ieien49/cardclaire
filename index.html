@@ -332,6 +332,11 @@
   .pp.no{color:#999;text-decoration:line-through}
   #en-actions{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
   #en-actions button{border:0;border-radius:10px;padding:9px 12px;background:#e8e4d9;font:inherit;font-size:13px;color:#333;cursor:pointer}
+
+  /* seule la face visible reçoit les touchers */
+  .carte.on .dos, .carte:not(.on) .face{pointer-events:none}
+  .face{transform:rotateY(180deg) translateZ(1px)}
+  .txt a{display:inline-block;padding:6px 2px}
 </style>
 </head>
 <body>
@@ -790,6 +795,11 @@ async function basculerFav(id){
     $('info').textContent = 'Erreur favori : ' + e.message;
   }
 }
+// capture : un clic sur un lien ouvre le lien, sans retourner ni ouvrir la carte
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('.carte a')) e.stopPropagation();
+}, true);
+
 // capture : le clic sur ♥ ne doit ni ouvrir ni retourner la carte
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.fav');
