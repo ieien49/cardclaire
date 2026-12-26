@@ -449,6 +449,16 @@
   #splash b{font-family:var(--rond);font-size:22px}
   @keyframes ferme{to{opacity:0;visibility:hidden}}
   @media (prefers-reduced-motion:reduce){.entre,#splash img{animation:none}}
+
+  /* verso des cartes aux couleurs de l'album */
+  .dos.alb{container-type:inline-size;justify-content:space-between;gap:0;padding:8cqw 7cqw;overflow:hidden;color:#fff;font-size:16px;text-align:center}
+  .dos.alb::after{inset:4cqw;border:2px solid rgba(253,230,138,.8);border-radius:8px;box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),inset 0 0 0 5px rgba(253,230,138,.45);pointer-events:none}
+  .dos.alb>*{position:relative;z-index:1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .d-tome{margin-top:2cqw;font:700 7cqw Georgia,"Times New Roman",serif;letter-spacing:.2em;text-transform:uppercase;color:#fde68a}
+  .d-med{display:flex;align-items:center;justify-content:center;width:52cqw;height:52cqw;border-radius:50%;font-size:28cqw;color:#4a2c05;
+    background:radial-gradient(circle at 35% 30%,#fff7cc,#fbbf24 55%,#b45309);border:1.5cqw double #fff3c4;box-shadow:0 0 6cqw rgba(251,191,36,.55),0 3cqw 5cqw rgba(0,0,0,.35)}
+  .d-titre{display:flex;align-items:center;justify-content:center;min-height:2.4em;font:700 10cqw/1.15 Georgia,"Times New Roman",serif;text-shadow:0 2px 4px rgba(0,0,0,.6);hyphens:auto}
+  .d-num{margin-bottom:2cqw;font-weight:800;font-size:6.5cqw;letter-spacing:.08em;background:rgba(0,0,0,.4);padding:1.5cqw 5cqw;border-radius:99px}
 </style>
 </head>
 <body>
@@ -721,7 +731,7 @@ function chargerPool(){
   if (!poolPromise){
     poolPromise = fetch(POOL_URL, {cache: 'no-cache'})
       .then(r => { if (!r.ok) throw new Error('pool.json introuvable (HTTP ' + r.status + ')'); return r.json(); })
-      .then(l => l.map(r => { const o = {}; Object.keys(r).forEach(k => { const v = r[k]; o[k] = typeof v === 'string' ? v.trim() : v; }); return o; }))
+      .then(l => noterTomes(l.map(r => { const o = {}; Object.keys(r).forEach(k => { const v = r[k]; o[k] = typeof v === 'string' ? v.trim() : v; }); return o; })))
       .catch(e => { poolPromise = null; throw e; });
   }
   return poolPromise;
@@ -843,12 +853,28 @@ function tirer(pool, possedees, force = false){
 const EMOJI_SRC = {mot: '💬', science: '🔬', wikipedia: '📖', gallica: '📜'};
 const emoHTML = c => `<span class="emo" aria-hidden="true">${esc(c.Emoji || EMOJI_SRC[cleSrc(c)] || '✨')}</span>`;
 
+// numéro de tome : ordre d'apparition des albums dans pool.json
+const tomes = new Map();
+function noterTomes(l){ tomes.clear(); l.forEach(c => { const k = cleAlb(c); if (!tomes.has(k)) tomes.set(k, tomes.size + 1); }); return l; }
+
+// verso aux couleurs de l'album (mêmes thèmes que les couvertures)
+function versoHTML(c){
+  const k = cleAlb(c), th = THEMES[k] || ['#3b5b92', '#6a3b92', 'cards'];
+  const n = numC.get(c.id) || c.Numero;
+  return `<div class="dos alb" style="background:var(--p-graticule),linear-gradient(160deg,${th[0]},${th[1]})">
+    <span class="d-tome">${tomes.has(k) ? 'Tome ' + tomes.get(k) : 'Album'}</span>
+    <span class="d-med">${I(th[2])}</span>
+    <b class="d-titre">${esc(albumDe(c))}</b>
+    ${n ? `<span class="d-num">N° ${String(n).padStart(2, '0')}</span>` : ''}
+  </div>`;
+}
+
 function carteHTML(c){
   const src = cleSrc(c);
   const rar = RARETE[c.Rarete] || RARETE.commune;
   const f = favs.has(c.id);
   return `<div class="carte r-${esc(c.Rarete || 'commune')} s-${src}" data-id="${c.id}"><div class="in">
-    <div class="dos">?<small>${esc(albumDe(c))}</small></div>
+    ${versoHTML(c)}
     <div class="face">
       <div class="vis ph">${emoHTML(c)}${c.Image ? `<img src="${esc(c.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
       ${favOK ? `<button class="fav${f ? ' est' : ''}" data-fav="${c.id}" aria-label="Favori" aria-pressed="${f}">${I('heart', f ? 'f' : '')}</button>` : ''}
@@ -1479,7 +1505,7 @@ function rvAfficher(){
   const reste = rv.liste.length - rv.i - 1;
   const derriere = Array.from({length: Math.min(reste, 3)}, (_, k) => {
     const n = k + 1;
-    return `<div class="rv-behind s-${cleSrc(rv.liste[rv.i + n])}" style="transform:translate(${n * 7}px,${n * 7}px) rotate(${n % 2 ? n : -n}deg)"><div class="dos">?</div></div>`;
+    return `<div class="rv-behind s-${cleSrc(rv.liste[rv.i + n])}" style="transform:translate(${n * 7}px,${n * 7}px) rotate(${n % 2 ? n : -n}deg)">${versoHTML(rv.liste[rv.i + n])}</div>`;
   }).reverse().join('');
   const stage = $('rv-stage');
   stage.className = '';
