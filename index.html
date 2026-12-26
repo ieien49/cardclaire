@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Secret santa de Claire</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2e2170">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Secret santa de Claire">
 <style>
   :root{
@@ -398,9 +403,56 @@
   .p-guide span{position:absolute;right:10px;top:-19px;color:#fde68a;font-size:11px;font-weight:800;letter-spacing:.1em;animation:tire 1.4s ease-in-out infinite}
   @keyframes rayons{to{transform:rotate(360deg)}}
   @keyframes tire{50%{transform:translateX(5px)}}
+
+  /* ---- habillage application ---- */
+  :root{--nuit:#2e2170;--nuit2:#1b1148;--or:#fbbf24;--fond:#f3f1fa}
+  html{-webkit-text-size-adjust:100%;overscroll-behavior:none;background:var(--fond)}
+  body{background:var(--fond);overscroll-behavior:none;padding-top:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  input,textarea,#sauv-msg{-webkit-user-select:text;user-select:text}
+  button,.carte,a{touch-action:manipulation}
+
+  /* barre supérieure commune */
+  #top,#coll-head{background:linear-gradient(135deg,#4c3bb0,var(--nuit2));color:#fff;border-bottom:3px solid var(--or);box-shadow:0 4px 12px rgba(27,17,72,.28)}
+  #top{position:sticky;top:0;z-index:6;margin:0 -12px 14px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;border-radius:0 0 20px 20px}
+  #top-sub,#top-sub b{color:#fff}
+  #top-sub b{color:#fde68a}
+  #top .chip{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+  #coll{z-index:7;background:var(--fond);padding-top:0}
+  #coll-head{top:0;margin:0 -12px 14px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-radius:0 0 20px 20px}
+  #coll-titre{font-family:var(--rond);font-size:19px;font-weight:800}
+  #coll-close{background:rgba(255,255,255,.18);color:#fff}
+
+  /* barre d'onglets */
+  #nav{background:var(--nuit2);border-top:3px solid var(--or);border-radius:20px 20px 0 0}
+  #nav button,#nav button[data-tab="favoris"]{color:#a9a2d0}
+  #nav button.actif,#nav button[data-tab="favoris"].actif{color:var(--or)}
+  #nav button.actif::before,#nav button[data-tab="favoris"].actif::before{background:var(--or)}
+  #nav .ic svg .fond{fill:var(--nuit2)}
+
+  /* un seul style de panneau */
+  #dash,#badges-box,#sauv-box,#stats{background:#fff;border-radius:18px;box-shadow:0 3px 10px rgba(46,33,112,.1)}
+  #badges-box{padding:14px 10px}
+  #badges-box h2{font-family:var(--rond);color:var(--nuit)}
+  #tuiles{display:none}                        /* doublon de la barre d'onglets */
+  #sauv-box summary{font-family:var(--rond);font-size:15px;font-weight:800;color:var(--nuit);cursor:pointer;padding:4px 0}
+  #sauv-box p{margin-top:8px}
+  #sauv-btns button{background:var(--nuit)}
+
+  /* transitions d'écran */
+  .entre{animation:entre .28s ease-out}
+  @keyframes entre{from{opacity:0;transform:translateY(14px)}}
+
+  /* écran de lancement */
+  #splash{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;
+    background:radial-gradient(circle at 50% 40%,#5a47c4,var(--nuit2) 70%);animation:ferme .4s ease-in 1.2s forwards}
+  #splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 0 36px rgba(251,191,36,.55);animation:entre .5s ease-out}
+  #splash b{font-family:var(--rond);font-size:22px}
+  @keyframes ferme{to{opacity:0;visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){.entre,#splash img{animation:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="apple-touch-icon.png" alt="" onerror="this.remove()"><b>Secret santa de Claire</b></div>
 <header id="top">
   <h1 class="sr">Secret santa de Claire</h1>
   <div id="top-sub">Ta collection quotidienne</div>
@@ -429,7 +481,8 @@
 </section>
 
 <section id="sauv-box">
-  <h2><span data-i="save"></span> Sauvegarde</h2>
+  <details>
+  <summary><span data-i="save"></span> Sauvegarde</summary>
   <p>Ta progression est stockée dans ce navigateur. Exporte-la régulièrement : elle est perdue si tu vides les données du site.</p>
   <div id="sauv-btns">
     <button id="sauv-export" type="button">Exporter</button>
@@ -438,6 +491,7 @@
   </div>
   <input id="sauv-file" type="file" accept=".json,application/json" hidden>
   <div id="sauv-msg"></div>
+</details>
 </section>
 
 <nav id="nav">
@@ -1793,8 +1847,12 @@ function majAccueil(){
 function majOnglet(t){
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('actif', b.dataset.tab === t));
 }
+function anime(ids){
+  ids.forEach(id => { const el = $(id); el.classList.remove('entre'); void el.offsetWidth; el.classList.add('entre'); });
+}
 function onglet(t){
   majOnglet(t);
+  anime(t === 'jour' ? ['app', 'dash', 'badges-box'] : ['stats', 'albums', 'coll-grille']);
   if (t === 'jour'){ $('coll').hidden = true; majAccueil(); window.scrollTo(0, 0); }
   else ouvrirCollection(t === 'favoris' ? 'fav' : 'albums');
 }
@@ -1808,6 +1866,7 @@ $('f-q').oninput = rendreCollection;
 $('albums').onclick = e => {
   const b = e.target.closest('[data-alb]'); if (!b) return;
   albumC = b.dataset.alb;
+  anime(['coll-grille']);
   $('f-q').value = ''; $('f-rar').value = ''; $('f-st').value = '';
   rendreCollection(); $('coll').scrollTop = 0;
 };
