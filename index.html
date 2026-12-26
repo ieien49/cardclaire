@@ -908,11 +908,13 @@ function urlImage(c){
   if (c.Image) return Promise.resolve(c.Image);
   const g = String(c.Url || '').match(/gallica\.bnf\.fr\/ark:\/(\d+)\/([A-Za-z0-9]+)(?:\/f(\d+))?/);
   if (g) return Promise.resolve(`https://gallica.bnf.fr/iiif/ark:/${g[1]}/${g[2]}/f${g[3] || 1}/full/${GALLICA_W},/0/native.jpg`);
-  if (c.Source !== 'wikipedia' || !c.Url) return Promise.resolve(null);
+  // colonne ImageWiki : article Wikipédia utilisé seulement pour l'illustration
+  const article = c.ImageWiki ? encodeURIComponent(c.ImageWiki) : (c.Source === 'wikipedia' && c.Url ? c.Url.split('/wiki/')[1] : '');
+  if (!article) return Promise.resolve(null);
   if (!cacheImg.has(c.id)){
     cacheImg.set(c.id, (async () => {
       try{
-        const titre = c.Url.split('/wiki/')[1];
+        const titre = article;
         if (!titre) return null;
         const r = await fetch('https://fr.wikipedia.org/api/rest_v1/page/summary/' + titre);
         return (await r.json()).thumbnail?.source || null;
@@ -1745,7 +1747,7 @@ function rendreEtagere(){
 // l'illustration de la couverture apparaît quand on possède une carte imagée (la plus rare en priorité)
 function illustrer(o){
   const rang = {legendaire: 2, rare: 1};
-  const c = o.cs.filter(x => possC.has(x.id) && (x.Image || x.Source === 'wikipedia'))
+  const c = o.cs.filter(x => possC.has(x.id) && (x.Image || x.ImageWiki || x.Source === 'wikipedia'))
     .sort((a, b) => (rang[b.Rarete] || 0) - (rang[a.Rarete] || 0))[0];
   if (!c) return;
   urlImage(c).then(u => {
