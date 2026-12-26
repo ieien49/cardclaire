@@ -459,6 +459,21 @@
     background:radial-gradient(circle at 35% 30%,#fff7cc,#fbbf24 55%,#b45309);border:1.5cqw double #fff3c4;box-shadow:0 0 6cqw rgba(251,191,36,.55),0 3cqw 5cqw rgba(0,0,0,.35)}
   .d-titre{display:flex;align-items:center;justify-content:center;min-height:2.4em;font:700 13.5cqw/1.12 Georgia,"Times New Roman",serif;text-shadow:0 2px 4px rgba(0,0,0,.6);hyphens:auto}
   .d-num{margin-bottom:2cqw;font-weight:800;font-size:6.5cqw;letter-spacing:.08em;background:rgba(0,0,0,.4);padding:1.5cqw 5cqw;border-radius:99px}
+
+  /* statistiques : bande compacte dépliable */
+  #stats{padding:0 14px}
+  #stats details{margin:0}
+  #stats summary{display:block;list-style:none;padding:10px 0;color:inherit}
+  #stats summary::-webkit-details-marker{display:none}
+  .st-res{display:flex;align-items:center;gap:12px;margin-bottom:7px;color:#555}
+  .st-res b{font-family:var(--rond);font-size:18px;color:var(--nuit)}
+  .st-res .st-ap{color:#b45309;font-weight:700}
+  .st-fl{margin-left:auto;font-style:normal;font-size:18px;color:var(--nuit);transition:transform .2s}
+  #stats details[open] .st-fl{transform:rotate(180deg)}
+  #stats summary .barre{display:block;height:6px}
+  #stats summary .barre i{display:block;height:100%}
+  #stats details[open]{padding-bottom:12px}
+  #stats .st-l{grid-template-columns:96px 1fr 68px}
 </style>
 </head>
 <body>
@@ -1658,6 +1673,7 @@ function series(tirages, cle){
   while (set.has(new Date(t).toISOString().slice(0, 10))){ courante++; t -= JOUR; }
   return {courante, meilleure};
 }
+let statsOuvert = false;                 // le détail reste déplié d'un affichage à l'autre
 function rendreStats(){
   const tot = poolC.length;
   const n = poolC.filter(c => possC.has(c.id)).length;
@@ -1672,8 +1688,11 @@ function rendreStats(){
   }).filter(o => o.t);
 
   $('coll-titre').textContent = 'Mes albums';
-  $('stats').innerHTML = `
-    ${APERCU ? `<div style="color:#b45309;font-weight:700;margin-bottom:6px">${I('eye')} Mode aperçu : toutes les cartes sont affichées</div>` : ''}
+  $('stats').innerHTML = `<details${statsOuvert ? ' open' : ''}>
+    <summary>
+      <span class="st-res"><b>${pct} %</b><span>${n} / ${tot} cartes</span><span>${I('flame')} ${courante} j</span>${APERCU ? `<span class="st-ap">${I('eye')} aperçu</span>` : ''}<i class="st-fl" aria-hidden="true">▾</i></span>
+      <span class="barre"><i style="width:${pct}%"></i></span>
+    </summary>
     <div id="st-hero"><div class="ring-w">${anneau(pc)}<div class="ring-c"><b>${pct} %</b><small>${n} / ${tot}</small></div></div>
       <ul><li>Série en cours <b>${courante} j</b></li><li>Record <b>${meilleure} j</b></li>${favOK ? `<li>Favoris <b id="st-fav">${poolC.filter(c => favs.has(c.id)).length}</b></li>` : ''}</ul></div>
     <div class="st-h">Par rareté</div>${rars.map(o => ligne(o, {commune: COUL.commune, rare: COUL.rare, legendaire: COUL.or}[o.k])).join('')}
@@ -1681,7 +1700,9 @@ function rendreStats(){
       <span>${pastille(COUL.acc)}possédée</span><span>${pastille(COUL.fond)}à découvrir</span>
       <span>${pastille(COUL.acc, '<circle cx="5" cy="5" r="1.9" fill="#fff"/>')}rare</span>
       <span>${pastille(COUL.or, '<path d="M5 2L8 5L5 8L2 5Z" fill="#fff"/>')}légendaire</span>
-    </div>`;
+    </div></details>`;
+  const d = $('stats').querySelector('details');
+  d.ontoggle = () => { statsOuvert = d.open; };
 }
 
 // ---- collection : étagère d'albums puis vignettes d'un album ----
