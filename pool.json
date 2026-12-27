@@ -3477,7 +3477,7 @@
   "Rarete": "commune",
   "Titre": "Giotto",
   "Extrait": "Né vers 1267 près de Florence, mort en 1337, Giotto rompt avec la tradition byzantine en donnant à ses personnages du volume et des émotions. Il est souvent considéré comme un précurseur de la Renaissance.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/4yDCZ7ZchFH7j4OO48Zb4C9eFisiMG1UtAqmikCOj0Y/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cml2YWdlZGVib2hl/bWUuZnIvbWVkaWFz/L2ltYWdlcy9naW90/dG8uLmxhLmxhbWVu/dGF0aW9uLnN1ci5s/ZS5jaHJpc3QubW9y/dC4tMTMwMy0wNS0u/anBnP2Z4PXJfNDUw/XzQxNg",
   "Url": "https://fr.wikipedia.org/wiki/Giotto_di_Bondone",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/entity/m0kp91?hl=fr"
@@ -3490,7 +3490,7 @@
   "Rarete": "commune",
   "Titre": "La chapelle des Scrovegni",
   "Extrait": "À Padoue, Giotto couvre vers 1303-1305 les murs de cette chapelle de fresques racontant la vie de la Vierge et du Christ, sous une voûte bleue étoilée.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/gDocqx_j1RLS7GbftydpyrkK4z809tY-JQZbehhZifk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/c2Z1c2F0by5jb20v/ZzFKZWZLYm9mM2xn/RWU4cTRZYlU4UGVk/RF83ajFfRzhKaFJu/NGZjdW5NVS9xdWFs/aXR5OjcwL3JzOmZp/dDoxMDI0OjA6dHJ1/ZS9hSFIwY0hNNkx5/OTNkM2N1Y0dGa2Iz/WmhMbU52YlM5MWNH/eHZZV1J6TDJsdFlX/ZGxjeTh5TURJeEx6/WXZPUzlrWldKbE5E/WmhPUzB4WkRsa0xU/Um1OakV0WWpZNE1p/MWlPVEl4TUdRMVpH/WXhNMlV1YW5Cbi5q/cGc",
   "Url": "https://fr.wikipedia.org/wiki/Chapelle_des_Scrovegni",
   "Debut": "2027-03-20"
  },
@@ -3515,7 +3515,7 @@
   "Rarete": "commune",
   "Titre": "Fra Angelico",
   "Extrait": "Moine dominicain et peintre (vers 1395-1455), il décore le couvent San Marco à Florence, où son « Annonciation » accueille les visiteurs en haut de l'escalier.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/Mx_p3Lx7J5lNpZi8CHEo0unYZvlxuQIQA3VGiagfA6s/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/dmlzaXR0dXNjYW55/LmNvbS9zaGFyZWQv/bWFrZS9pbW1hZ2lu/aS9hbm51bmNpYXpp/b25lYmVhdG9hbmdl/bGljb3Nhbm1hcmNv/X1dkei5qcGc_X19z/Y2FsZT13OjE5MjAs/aDoxMDAwLHQ6Mixx/Ojg1",
   "Url": "https://fr.wikipedia.org/wiki/Fra_Angelico",
   "Debut": "2027-03-20"
  },
@@ -3576,7 +3576,7 @@
   "Rarete": "legendaire",
   "Titre": "La Chambre des Époux",
   "Extrait": "Au palais ducal de Mantoue, Mantegna peint pour les Gonzague une salle achevée en 1474. Au plafond, un faux oculus ouvre sur le ciel, d'où des personnages se penchent.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/pts42hAqSk3n7FNvG5l5MVV83OrqivviGW6uD9wJh1k/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YXBhcmVuY2VzLm5l/dC93cC1jb250ZW50/L3VwbG9hZHMvMjAx/MC8xMi9hbmRyZWEt/bWFudGVnbmEtY2Ft/ZXJhLXBpY3RhLWxh/LWNvdXIuanBn",
   "Url": "https://fr.wikipedia.org/wiki/La_Chambre_des_Époux",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/entity/andrea-mantegna/m01fcrg?hl=en"
@@ -3589,7 +3589,7 @@
   "Rarete": "commune",
   "Titre": "Giovanni Bellini",
   "Extrait": "Peintre vénitien mort en 1516, il donne à la lumière et à la couleur une douceur nouvelle. Titien et Giorgione lui doivent beaucoup.",
-  "Image": "",
+  "Image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/%28Venice%29_Presentazione_di_Ges%C3%B9_al_Tempio_by_Giovanni_Bellini_-_Pinacoteca_Querini_Stampalia.jpg/3840px-%28Venice%29_Presentazione_di_Ges%C3%B9_al_Tempio_by_Giovanni_Bellini_-_Pinacoteca_Querini_Stampalia.jpg?utm_source=fr.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "Url": "https://fr.wikipedia.org/wiki/Giovanni_Bellini",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/entity/giovanni-bellini/m01fcmx?hl=en"
@@ -3602,7 +3602,7 @@
   "Rarete": "rare",
   "Titre": "Le Corrège",
   "Extrait": "Antonio Allegri (vers 1489-1534) peint à la coupole de la cathédrale de Parme une Assomption vertigineuse, où les figures semblent s'élever dans le ciel.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/idw2MbGd3MIm-__HTrVLHTgD0_JXSIllQcM3i5E3Mts/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YXBhcmVuY2VzLm5l/dC93cC1jb250ZW50/L3VwbG9hZHMvMjAx/OS8wMS9jb3JyZWdl/LWFkb3JhdGlvbi1k/ZXMtbWFnZXMtMTUx/Ni0xNy1taWxhbi1w/aW5hY290ZWNhLWRp/LWJyZXJhLmpwZw",
   "Url": "https://fr.wikipedia.org/wiki/Le_Corrège",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/entity/antonio-da-correggio/m0pvq1?hl=en"
@@ -3615,7 +3615,7 @@
   "Rarete": "commune",
   "Titre": "Michel-Ange",
   "Extrait": "Sculpteur, peintre, architecte et poète (1475-1564). Il se voyait avant tout comme un sculpteur, ce qui ne l'a pas empêché de signer des chefs-d'œuvre peints.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/XTwnKk4H1YtFBiZpHhj6_dy4M0lP5AnEi1x6rQ_mmnw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMud2l4c3RhdGlj/LmNvbS9tZWRpYS8y/MWM3M2RfYTZiMWMy/NTQwZDlkNDQzNmIw/YjdjNDBkZDJlMGNh/YWV-bXYyLmpwZy92/MS9maWxsL3dfOTgw/LGhfNDM5LGFsX2Ms/cV84NSx1c21fMC42/Nl8xLjAwXzAuMDEs/ZW5jX2F2aWYscXVh/bGl0eV9hdXRvLzIx/YzczZF9hNmIxYzI1/NDBkOWQ0NDM2YjBi/N2M0MGRkMmUwY2Fh/ZX5tdjIuanBn",
   "Url": "https://fr.wikipedia.org/wiki/Michel-Ange",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/story/in-the-footsteps-of-michelangelo-casa-buonarroti/VwXhr4OGXhXtKA?hl=en"
@@ -3628,7 +3628,7 @@
   "Rarete": "legendaire",
   "Titre": "Le plafond de la Sixtine",
   "Extrait": "Peint à fresque par Michel-Ange de 1508 à 1512, à la demande du pape Jules II. On y voit notamment la célèbre « Création d'Adam ».",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/Lgj5XZRomoMIUZ5t0ubrXgNOvy-lOkl9WE43lVAqnTg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzhiLzcz/L2U5LzhiNzNlOTEx/MDE0MzA5M2Y2NDJi/NmQyNjhkNDNhMjI3/LmpwZw",
   "Url": "https://fr.wikipedia.org/wiki/Plafond_de_la_chapelle_Sixtine",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/story/8-incredible-decorated-ceilings/MAXhvWC8kLrZFA?hl=en"
@@ -3654,7 +3654,7 @@
   "Rarete": "rare",
   "Titre": "L'École d'Athènes",
   "Extrait": "Fresque peinte par Raphaël au Vatican vers 1509-1511. Platon et Aristote y avancent au centre, entourés des savants de l'Antiquité.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/2Kjp6dz3mdpuX7sEGKyqNYbvZ865asjBiKoPSuWOGgM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWhv/b2FydC5jb20vbWVk/aWEvYXJ0d29ya3Mv/aW1hZ2VzLWZ1bGwv/Y2MvMTcvY2MxN2Vm/N2E4MTdlNTdjOTZh/Nzk0MzQxOTEwYzQy/YzMuanBn",
   "Url": "https://fr.wikipedia.org/wiki/L'École_d'Athènes",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/asset/the-school-of-athens-raphael-raffaello-sanzio/fQF900X2gA8GZg?hl=en"
@@ -3667,7 +3667,7 @@
   "Rarete": "commune",
   "Titre": "Titien",
   "Extrait": "Grand maître de l'école vénitienne, mort en 1576, il est célèbre pour la richesse de ses couleurs. Il a peint pour Charles Quint et Philippe II.",
-  "Image": "",
+  "Image": "https://www.singulart.com/blog/wp-content/uploads/2023/11/Tizian_090-scaled.jpg",
   "Url": "https://fr.wikipedia.org/wiki/Titien",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/entity/titian/m0144mv?hl=en"
@@ -3692,7 +3692,7 @@
   "Rarete": "commune",
   "Titre": "Les Noces de Cana",
   "Extrait": "Véronèse achève en 1563 cette toile de près de 10 mètres de large, peuplée de plus de cent personnages. Emportée de Venise sous Napoléon, elle est au Louvre.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/K5jVHxkTuY1i5fmpsFu-aIpz-G1W6oC9e7r_vHpQ6dM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/YWxldGVpYS5vcmcv/dHI6dy0xMjAwLGgt/Njc1LHEtNzUvdXBs/b2Fkcy8yMDIzLzA2/L05PQ0VTLURFLUNB/TkEtVkVST05FU0Ut/RE9NQUlORS1QVUJM/SUMuanBn",
   "Url": "https://fr.wikipedia.org/wiki/Les_Noces_de_Cana_(Véronèse)",
   "Debut": "2027-03-20"
  },
@@ -3704,7 +3704,7 @@
   "Rarete": "rare",
   "Titre": "Arcimboldo",
   "Extrait": "Peintre milanais (vers 1527-1593) au service des Habsbourg, il compose des visages avec des fruits, des légumes, des fleurs ou des poissons.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/utA9R-bGUm3YqJsBfdMj3d3y1OMKdYH1_BekfxUthZs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YXJ0bmV3cy5jb20v/d3AtY29udGVudC91/cGxvYWRzLzIwMjAv/MDkvMjA0OHB4LUdp/dXNlcHBlX0FyY2lt/Ym9sZG9fLV9TdW1t/ZXJfLV9Hb29nbGVf/QXJ0X1Byb2plY3Qt/MS5qcGc_dz0xMDAw/Jmg9NzUwJmNyb3A9/MQ",
   "Url": "https://fr.wikipedia.org/wiki/Giuseppe_Arcimboldo",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/entity/giuseppe-arcimboldo/m030b1q?hl=en"
@@ -3730,7 +3730,7 @@
   "Rarete": "commune",
   "Titre": "Clair-obscur",
   "Extrait": "Effet qui oppose fortement zones éclairées et zones d'ombre pour donner du relief et de l'intensité à une scène. Le Caravage l'a poussé très loin.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/tYnQmr61MBr1p6Q5lAjQXvRA-jaszRS0hGTO_BU6df8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jYXRo/LmNoL2ltZy9hc3Nl/dC9hVzFoWjJWekwz/ZHdMekl3TVRndk1E/Z3ZVMkZwYm5SS1pY/SnZiV1V4T1RJd1Ey/RnlZWFpoWjJVdWQy/VmljQS9TYWludEpl/cm9tZTE5MjBDYXJh/dmFnZS53ZWJwP3A9/bmV3c190aHVtYm5h/aWwmcz04YzlkMmZj/MTg3NjQwYWVhMTQx/YmQ2N2I4NDBkNmE3/NQ",
   "Url": "",
   "Debut": "2027-03-20",
   "ImageWiki": "La_Vocation_de_saint_Matthieu_(Le_Caravage)"
@@ -3756,7 +3756,7 @@
   "Rarete": "commune",
   "Titre": "Canaletto",
   "Extrait": "Vénitien (1697-1768), il peint des vues très précises de sa ville, les « vedute », prisées des voyageurs britanniques.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/yHiVklcV70Z8ePAf8_cB8PgjLNm07EZmdrC5U-feRZ8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMjI3/OTMwMTc0My9mci9w/aG90by90aGUtZW50/cmFuY2UtdG8tdGhl/LWdyYW5kLWNhbmFs/LXZlbmljZS1jYW5h/bGV0dG8tZ2lvdmFu/bmktYW50b25pby1j/YW5hbC5qcGc_cz02/MTJ4NjEyJnc9MCZr/PTIwJmM9VzJpWGdu/LUhCTGsyUUktMnpI/TjhpdS1vRDF3c3hz/akVRRHE5ZEJRWnIx/ST0",
   "Url": "https://fr.wikipedia.org/wiki/Canaletto",
   "Debut": "2027-03-20",
   "LienGAC": "https://artsandculture.google.com/entity/canaletto/m01fbwn?hl=en"
