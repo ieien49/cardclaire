@@ -3118,7 +3118,7 @@
   "Rarete": "commune",
   "Titre": "Chiffre de César",
   "Extrait": "Selon Suétone, Jules César décalait chaque lettre de trois rangs dans l'alphabet : A devenait D, B devenait E. Ce chiffrement est très facile à casser, car il n'existe que 25 décalages possibles.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/SyD2AGPuHD4-PdaVjjmbzypPjKYGW1P3P92h0QPlPxE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9teXN0/ZXJlZmV1aWxsZWNp/c2VhdXguY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI2LzA0/L2NvZGUtY2VzYXIt/ZW5pZ21lLWlsbHVz/dHJhdGlvbi0xLTEt/MS03Njh4NDI5Lndl/YnA",
   "Url": "https://fr.wikipedia.org/wiki/Chiffre_de_C%C3%A9sar",
   "Debut": "2027-03-10"
  },
@@ -3143,7 +3143,7 @@
   "Rarete": "rare",
   "Titre": "Al-Kindi",
   "Extrait": "Au IXe siècle, ce savant de Bagdad rédige un traité sur le déchiffrement des messages codés. Il y décrit, à notre connaissance pour la première fois, l'analyse de la fréquence des lettres.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/13Oxe57NHz9ppLeJt6G3l_8zu9iOWQdEiuaQstLvsiw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/dGVsc3kuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy9BbC1LaW5k/aS1UZWxzeS5qcGc",
   "Url": "https://fr.wikipedia.org/wiki/Al-Kindi",
   "Debut": "2027-03-10"
  },
@@ -3155,7 +3155,7 @@
   "Rarete": "commune",
   "Titre": "Le roi E",
   "Extrait": "En français, le « e » est la lettre la plus fréquente, avec environ 15 % des lettres d'un texte. Dans un message chiffré par substitution, le signe le plus répété cache donc probablement un E : c'est la faille qu'exploitent les décrypteurs depuis plus de mille ans.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/xuLn45Y_fapZArqGDQh23xEnHgjoIQThibpLntzkcbw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdDMu/ZGVwb3NpdHBob3Rv/cy5jb20vMzQyNDI4/NTQvMzU3ODQvaS80/NTAvZGVwb3NpdHBo/b3Rvc18zNTc4NDgx/NjQtc3RvY2stcGhv/dG8tbGV0dGVyLWVt/YmxlbS1jcmFmdC1w/YXBlci5qcGc",
   "Url": "",
   "Debut": "2027-03-10",
   "ImageWiki": "Analyse_fréquentielle"
@@ -3241,7 +3241,7 @@
   "Rarete": "commune",
   "Titre": "Chiffre",
   "Extrait": "Ce mot vient de l'arabe « sifr », « vide », qui a aussi donné « zéro ». Il a d'abord désigné les nombres, puis une écriture secrète, d'où « chiffrer » et « déchiffrer ».",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/79q7jiJqla-cRXPw7cjtqXO6wq77m-x_g2MtTWE21tk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/Yi53aWtpbWVkaWEu/b3JnL3dpa2lwZWRp/YS9jb21tb25zL3Ro/dW1iL2UvZWYvRXVy/b3BlYW5Gb3JtT2ZB/cmFiaWFuRGlnaXRz/LnBuZy81MDBweC1F/dXJvcGVhbkZvcm1P/ZkFyYWJpYW5EaWdp/dHMucG5nP3V0bV9z/b3VyY2U9ZnIud2lr/aXBlZGlhLm9yZyZ1/dG1fY2FtcGFpZ249/cGFyc2VyJnV0bV9j/b250ZW50PXRodW1i/bmFpbA",
   "Url": "",
   "Debut": "2027-03-10",
   "ImageWiki": "Zéro"
@@ -3254,7 +3254,7 @@
   "Rarete": "commune",
   "Titre": "Shibboleth",
   "Extrait": "Dans le Livre des Juges, les Galaadites repèrent les fuyards éphraïmites à leur prononciation : ceux-ci disent « sibboleth » au lieu de « shibboleth ». Le mot désigne depuis un signe de reconnaissance qui trahit l'appartenance à un groupe.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/jq67VSDG8bfxlWm8kL-WS5AQsw9lZsyJB1WKF682vXk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9zaGli/Ym9sZXRoLXNoaWJi/b2xldGgtd29yZC1k/aWN0aW9uYXJ5LXNo/aWJib2xldGgtY29u/Y2VwdC0xMjY2MTg3/OTUuanBn",
   "Url": "",
   "Debut": "2027-03-10",
   "ImageWiki": "Épi_(botanique)"
@@ -3267,7 +3267,7 @@
   "Rarete": "commune",
   "Titre": "Sésame, ouvre-toi",
   "Extrait": "Dans « Ali Baba et les quarante voleurs », cette formule ouvre la grotte aux trésors : un mot de passe avant l'heure. Le conte a été popularisé en Europe par la traduction d'Antoine Galland, au début du XVIIIe siècle.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/M5hzbeuiwCIz1RKwMzMpXprZZgHEEksfjBMUtQROmh4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/Yi53aWtpbWVkaWEu/b3JnL3dpa2lwZWRp/YS9jb21tb25zL3Ro/dW1iLzgvOGUvUm9i/aWRhX0FsaWJhYmFf/cGFnZThldDkuanBn/LzUwMHB4LVJvYmlk/YV9BbGliYWJhX3Bh/Z2U4ZXQ5LmpwZz91/dG1fc291cmNlPWZy/Lndpa2lzb3VyY2Uu/b3JnJnV0bV9jYW1w/YWlnbj1wYXJzZXIm/dXRtX2NvbnRlbnQ9/dGh1bWJuYWls",
   "Url": "",
   "Debut": "2027-03-10",
   "ImageWiki": "Ali_Baba"
@@ -3292,7 +3292,7 @@
   "Rarete": "rare",
   "Titre": "Télégramme Zimmermann",
   "Extrait": "En janvier 1917, ce télégramme chiffré propose au Mexique une alliance avec l'Allemagne contre les États-Unis. Intercepté et déchiffré par les Britanniques, il est rendu public et contribue à l'entrée en guerre des Américains en avril 1917.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/0EWX2vIwZ_87mxA5OfQ-x_gai05nep4bFQ2WyggLaQc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLmd1/aW0uY28udWsvaW1n/L21lZGlhLzc1Nzli/MjljMjM2NDMzNGQ1/YTQxNjM0M2RlZGUx/MDE3MmM4ZmRjZWUv/MF81OV8yMzM0XzE0/MDAvbWFzdGVyLzIz/MzQuanBnP3dpZHRo/PTQ2NSZkcHI9MSZz/PW5vbmUmY3JvcD1u/b25l",
   "Url": "https://fr.wikipedia.org/wiki/T%C3%A9l%C3%A9gramme_Zimmermann",
   "Debut": "2027-03-10"
  },
@@ -3316,7 +3316,7 @@
   "Rarete": "commune",
   "Titre": "Jamais soi-même",
   "Extrait": "Sur Enigma, une lettre ne pouvait jamais être chiffrée par elle-même : un A ne devenait jamais A. Cette faille a aidé les Alliés à deviner où placer des mots probables, comme « météo », dans un message intercepté.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/TFnvela9M2L9LM1QC5W5UGrHaYO6gE7g7BZtAIVcEoM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTEz/OTgxMDI1Mi9waG90/by9lbmlnbWEtY29k/aW5nLW1hY2hpbmUu/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PU1xNVRiYko2ZEtz/WUYxV3luUXhEZm9n/ckt4eVkzSUsxMkM4/V3pCVTdDT0k9",
   "Url": "",
   "Debut": "2027-03-10",
   "ImageWiki": "Enigma_(machine)"
@@ -3428,7 +3428,7 @@
   "Rarete": "commune",
   "Titre": "Kryptos",
   "Extrait": "Cette sculpture de Jim Sanborn, installée en 1990 dans les jardins du siège de la CIA, porte quatre messages codés. Les trois premiers ont été déchiffrés ; les 97 derniers caractères résistent encore.",
-  "Image": "",
+  "Image": "https://imgs.search.brave.com/H32MzNdKgq-d2p6s7lo45HpDuRBn1iNLDAtbY9ElrzU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zY2ll/bmNlYmxvZ3MuZGUv/a2xhdXNpcy1rcnlw/dG8ta29sdW1uZS9m/aWxlcy8yMDE5LzAz/L0tyeXB0b3MtRUQu/cG5n",
   "Url": "https://fr.wikipedia.org/wiki/Kryptos",
   "Debut": "2027-03-10"
  },
